@@ -1,0 +1,46 @@
+@import "@fontsource-variable/inter";
+@import "tailwindcss";
+
+:root {
+  font-family: "Inter Variable", system-ui, sans-serif;
+  font-size: 16px;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  --ink: #192039;
+  --muted: #606d82;
+  --accent: #4655c8;
+  --line: #dfe4ec;
+  --soft: #f6f9fc;
+  --rail: clamp(214px, 17.6vw, 276px);
+  --pad: clamp(32px, 3.5vw, 68px);
+  --top: 66px;
+  color: var(--ink);
+  background: white;
+}
+
+* { border-color: var(--line); }
+body { font-size: 14px; line-height: 1.5; }
+button, select, a { -webkit-tap-highlight-color: transparent; }
+button:not(:disabled), select, a { cursor: pointer; }
+button, a, input, select { touch-action: manipulation; }
+button, a { transition: color .15s, background-color .15s, border-color .15s; }
+:focus-visible, .choice:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+main:focus { outline: none; }
+svg.lucide { flex-shrink: 0; stroke-width: 1.85; }
+h1, h2 { line-height: 1.25; overflow-wrap: anywhere; font-weight: 655; letter-spacing: -.033em; }
+h1 { font-size: clamp(25px, 2.2vw, 34px); }
+h2 { font-size: clamp(21px, 1.7vw, 26px); }
+strong, b { font-weight: 590; }
+body:has(dialog[open]) { overflow: hidden; }
+dialog {
+  position: fixed; margin: auto; width: min(94vw, 560px); max-height: 86dvh;
+  border-radius: 10px; color: inherit; overscroll-behavior: contain;
+}
+dialog h2 { font-size: 20px; }
+dialog::backdrop { background: #18213c66; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
